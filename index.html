@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hiberno Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background-color: #f2f4f5;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1f1f1f;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    header span {
+      color: #00a2ff;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .thumbnail {
+      height: 120px;
+      background: linear-gradient(135deg, #00a2ff, #0077cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .game-info {
+      padding: 12px;
+    }
+
+    .game-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .game-desc {
+      font-size: 0.85rem;
+      color: #6b6b6b;
+      margin-bottom: 10px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #00a2ff;
+      color: white;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><span>Hiberno</span> Games</h1>
+  <div>Discover</div>
+</header>
+
+<main>
+  <div class="section-title">Offline Games</div>
+
+  <div class="games-grid" id="gamesGrid">
+    <!-- Games auto-load here -->
+  </div>
+</main>
+
+<footer>
+  © 2026 Hiberno · Roblox-style UI
+</footer>
+
+<script>
+  fetch("games.json")
+    .then(response => response.json())
+    .then(games => {
+      const grid = document.getElementById("gamesGrid");
+
+      games.forEach(game => {
+        const card = document.createElement("a");
+        card.className = "game-card";
+        card.href = `offline/${game.file}`;
+
+        card.innerHTML = `
+          <div class="thumbnail">${game.name}</div>
+          <div class="game-info">
+            <div class="game-title">${game.name}</div>
+            <div class="game-desc">${game.description || "Offline game"}</div>
+            <div class="play-btn">Play</div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    })
+    .catch(err => {
+      console.error("Failed to load games.json", err);
+    });
+</script>
+
+</body>
+</html>
